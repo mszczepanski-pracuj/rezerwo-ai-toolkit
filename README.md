@@ -33,6 +33,7 @@ Pomocnicze:
 | Skill | Do czego |
 |---|---|
 | [`pr-description`](plugins/rezerwo-skills/skills/pr-description/SKILL.md) | Opis pull requesta w formacie zespołu na podstawie diffu |
+| [`paste-ready-description`](plugins/rezerwo-skills/skills/paste-ready-description/SKILL.md) | Krótki, aktualny opis zadania do Jiry z pełnymi linkami, od razu w schowku |
 | [`tests-from-criteria`](plugins/rezerwo-skills/skills/tests-from-criteria/SKILL.md) | Przypadki testowe Given/When/Then z kryteriów akceptacji |
 | [`decision-record`](plugins/rezerwo-skills/skills/decision-record/SKILL.md) | Zapis decyzji architektonicznej (ADR) z notatki lub wątku |
 

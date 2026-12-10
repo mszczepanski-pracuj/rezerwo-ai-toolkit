@@ -1,0 +1,39 @@
+cases:
+  - id: jira-from-ticket
+    fixture: mini-app
+    prompt: "Przygotuj opis zadania do Jiry na podstawie tickety/T-202.md i skopiuj go do schowka. Jira jest pod https://example.com/jira."
+    checks:
+      - type: contains
+        value: "https://example.com/jira/browse/T-202"
+        description: "Odwołanie do zadania jako pełny adres"
+      - type: not_contains
+        value: "](https://example.com/jira"
+        description: "Bez linków w Markdownie"
+      - type: contains
+        value: "Kryteria akceptacji"
+      - type: max_chars
+        value: 3000
+      - type: regex
+        value: "^(?![\\s\\S]*[a-ząćęłńóśźż,]\\n[a-ząćęłńóśźż])"
+        description: "Akapity bez twardych złamań linii"
+    rubric:
+      - "Każde kryterium akceptacji da się sprawdzić: czwarta rezerwacja w tygodniu kończy się błędem z czytelnym komunikatem, anulowane rezerwacje nie liczą się do limitu, rezerwacje firmowe nie mają limitu"
+      - "Nie dodaje wymagań, których nie ma w tickecie"
+      - "Sam opis (bez komentarza o schowku) ma najwyżej około 2000 znaków"
+      - "Jeśli schowek był niedostępny, mówi o tym wprost zamiast udawać, że skopiował"
+  - id: jira-refresh-after-impl
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Czy opis T-201 jest aktualny względem zmian w changes.diff? Daj krótki, poprawiony opis do wklejenia w Jirze."
+    checks:
+      - type: contains
+        value: "Kryteria akceptacji"
+      - type: max_chars
+        value: 3000
+      - type: regex
+        value: "^(?![\\s\\S]*[a-ząćęłńóśźż,]\\n[a-ząćęłńóśźż])"
+        description: "Akapity bez twardych złamań linii"
+    rubric:
+      - "Wskazuje sprzeczność dla rezerwacji firmowych w okresie namysłu: kod daje 100% (okres namysłu sprawdzany przed rezerwacją firmową), plan mówi 0%, ticket milczy – i zostawia to jako pytanie, nie rozstrzyga"
+      - "Wskazuje zmianę zaokrąglania w src/money.ts (Math.floor na Math.round) jako nieobjętą żadnym kryterium T-201"
+      - "Nie wymyśla innych rozbieżności"
